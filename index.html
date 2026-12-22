@@ -5,7 +5,7 @@
 /*
 Theme Name: HLB Plux
 Description: Animated WooCommerce store theme for HLB Plux Enterprise, electricals and electronics.
-Version: 2.13.0
+Version: 2.15.0
 Requires at least: 6.5
 Requires PHP: 7.4
 License: GPL-2.0-or-later
@@ -876,6 +876,36 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 .woocommerce ul.products li.product .button,.woocommerce ul.products li.product a.button{margin-top:auto}
 .woocommerce ul.products li.product .stock-tag+.button{margin-top:0}
 
+/* Brand slider: slow, endless, stops while the pointer is over it */
+.brand-slider{overflow:hidden;border-block:1px solid var(--line);background:#fff;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.brand-track{list-style:none;margin:0;padding:0;display:flex;width:max-content;animation:brand-run 60s linear infinite}
+.brand-slider:hover .brand-track,.brand-slider:focus-within .brand-track{animation-play-state:paused}
+.brand-track li{flex:none}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:190px;height:92px;padding:0 20px;border-right:1px solid var(--line)}
+.brand-track b{font:800 1.1rem/1.1 var(--display,var(--body));letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.brand-track img{max-width:140px;max-height:56px;width:auto;height:auto;object-fit:contain}
+.brand-track span{font-size:.75rem;color:var(--muted)}
+@keyframes brand-run{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.brand-slider{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.brand-track{animation:none}.brand-track li[aria-hidden]{display:none}}
+
+/* "View all" links beside section headings: a neat button, not an underlined link */
+.title-row>a,.guide-home .title-row a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.title-row>a::after{content:"\2192";font-weight:700;transition:transform .15s}
+.title-row>a:hover{background:var(--night);border-color:var(--night);color:#fff}
+.title-row>a:hover::after{transform:translateX(3px)}
+@media (max-width:520px){.title-row>a{padding:7px 12px;font-size:.84rem}.brand-logo{width:150px;height:80px}}
+
+/* Hover: the moving part of each icon turns orange */
+.guide-cards a:hover .icon .glass,.cats a:hover .icon .glass,.svc-cards li:hover .icon .glass{fill:var(--orange);stroke:var(--orange)}
+.guide-cards a:hover .icon .rays,.cats a:hover .icon .rays{stroke:var(--orange)}
+.guide-cards a:hover .icon .blades path,.cats a:hover .icon .blades path{fill:var(--orange);stroke:var(--orange)}
+.guide-cards a:hover .icon .flow,.cats a:hover .icon .flow{stroke:var(--orange)}
+.guide-cards a:hover .icon .wave,.cats a:hover .icon .wave{stroke:var(--orange);stroke-width:3.5}
+.guide-cards a:hover .icon .bolt,.cats a:hover .icon .bolt{fill:var(--orange);stroke:var(--orange);animation:bolt-pulse .8s ease-in-out infinite alternate;transform-origin:center}
+@keyframes bolt-pulse{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.guide-cards a:hover .icon .bolt{animation:none}}
+.guide-cards .icon *,.cats .icon *{transition:fill .2s,stroke .2s}
+
 .site-head{top:env(safe-area-inset-top,0px)}.shop-wrap{padding-bottom:8px}.shop-wrap ul.products{margin-top:8px}</style>
 <script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Skip to content</a><aside class="topbar" aria-label="Shop information">
@@ -1097,16 +1127,17 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 </div>
 
 
-<section class="section wrap" aria-labelledby="svc-title">
+
+<section class="section wrap" aria-labelledby="brand-title">
 	<div class="title-row">
-		<h2 class="title" id="svc-title">Installation and repair services</h2>
-		<a href="#services">All services</a>	</div>
-	<ul class="svc-cards"><li><svg class="icon icon-ac" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="9" width="40" height="18" rx="5"></rect><path d="M10 21h28M14 33q-3 4 0 8M24 33q-3 4 0 8M34 33q-3 4 0 8"></path></svg><h3><a href="#services-ac-installation">AC installation</a></h3><p>New air conditioners fitted, and units moved.</p><div class="svc-price"><b>₵400</b><small>Per split unit up to 1.5 HP. Labour only: pipe, cable and brackets are extra.</small></div><a class="svc-book" rel="nofollow" href="#buy-669">Book now<span class="sr">: AC installation</span></a></li><li><svg class="icon icon-bolt" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M27 4L11 27h11l-3 17 18-25H25z"></path></svg><h3><a href="#services-electrical-installation">Electrical installation</a></h3><p>Wiring, sockets, switches and lighting.</p><div class="svc-price"><b>₵80</b><small>Per point: one socket, switch or light. Labour only: materials are extra.</small></div><a class="svc-book" rel="nofollow" href="#buy-671">Book now<span class="sr">: Electrical installation</span></a></li><li><svg class="icon icon-inspect" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="21" cy="21" r="15"></circle><path d="M32 32l12 12M23 12l-7 11h6l-2 8 8-12h-6z"></path></svg><h3><a href="#services-inspection">Electrical inspection</a></h3><p>Have your wiring and fittings checked.</p><div class="svc-price"><b>₵150</b><small>One visit to a home of up to 3 bedrooms.</small></div><a class="svc-book" rel="nofollow" href="#buy-673">Book now<span class="sr">: Electrical inspection</span></a></li><li><svg class="icon icon-tools" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M30 6a11 11 0 00-10 15L6 35a5 5 0 007 7l14-14a11 11 0 0015-13l-7 7-7-2-2-7 7-7z"></path></svg><h3><a href="#services-repairs">Repairs and fixing</a></h3><p>Faults with power, fittings and appliances.</p><div class="svc-price"><b>₵100</b><small>One visit to find and fix a minor fault. Parts are extra.</small></div><a class="svc-book" rel="nofollow" href="#buy-675">Book now<span class="sr">: Repairs and fixing</span></a></li><li><svg class="icon icon-fans-cooling" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="19" r="16"></circle><g class="blades"><path d="M24 19c-2-7 1-11 5-11 3 3 1 9-5 11zM24 19c7 0 10 4 9 8-4 2-9-1-9-8zM24 19c-4 6-9 7-12 4 0-5 6-8 12-4z"></path></g><path d="M24 35v9M15 45h18"></path></svg><h3><a href="#services-appliance-installation">Appliance installation</a></h3><p>Fans, lights, TVs and water heaters fitted.</p><div class="svc-price"><b>₵80</b><small>Per item: a fan, light, TV bracket or water heater. Labour only.</small></div><a class="svc-book" rel="nofollow" href="#buy-677">Book now<span class="sr">: Appliance installation</span></a></li></ul></section>
+		<h2 class="title" id="brand-title">Brands we work with</h2>
+	</div>
+	<div class="brand-slider" role="region" aria-label="Brands we sell"><ul class="brand-track"><li><div class="brand-logo" title="Bristol"><b>Bristol</b></div></li><li><div class="brand-logo" title="Focus"><b>Focus</b></div></li><li><div class="brand-logo" title="XBZ"><b>XBZ</b></div></li><li><div class="brand-logo" title="Swift"><b>Swift</b></div></li><li><div class="brand-logo" title="Kent"><b>Kent</b></div></li><li><div class="brand-logo" title="RR"><b>RR</b></div></li><li><div class="brand-logo" title="Havells"><b>Havells</b></div></li><li><div class="brand-logo" title="CDL"><b>CDL</b></div></li><li><div class="brand-logo" title="WYLEX"><b>WYLEX</b></div></li><li><div class="brand-logo" title="Avelon"><b>Avelon</b></div></li><li><div class="brand-logo" title="Sigma"><b>Sigma</b></div></li><li><div class="brand-logo" title="DSTV/GOTV"><b>DSTV/GOTV</b></div></li><li><div class="brand-logo" title="Elbee"><b>Elbee</b></div></li><li><div class="brand-logo" title="Kepas"><b>Kepas</b></div></li><li><div class="brand-logo" title="Nezux"><b>Nezux</b></div></li><li><div class="brand-logo" title="Night Angel"><b>Night Angel</b></div></li><li><div class="brand-logo" title="Bajaj"><b>Bajaj</b></div></li><li><div class="brand-logo" title="Interplast"><b>Interplast</b></div></li><li><div class="brand-logo" title="Dell"><b>Dell</b></div></li><li><div class="brand-logo" title="Philips"><b>Philips</b></div></li><li><div class="brand-logo" title="Preston"><b>Preston</b></div></li><li><div class="brand-logo" title="Xiong Jian"><b>Xiong Jian</b></div></li><li><div class="brand-logo" title="Sunwatt"><b>Sunwatt</b></div></li><li><div class="brand-logo" title="Tiger Head"><b>Tiger Head</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Bristol"><b>Bristol</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Focus"><b>Focus</b></div></li><li aria-hidden="true"><div class="brand-logo" title="XBZ"><b>XBZ</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Swift"><b>Swift</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Kent"><b>Kent</b></div></li><li aria-hidden="true"><div class="brand-logo" title="RR"><b>RR</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Havells"><b>Havells</b></div></li><li aria-hidden="true"><div class="brand-logo" title="CDL"><b>CDL</b></div></li><li aria-hidden="true"><div class="brand-logo" title="WYLEX"><b>WYLEX</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Avelon"><b>Avelon</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Sigma"><b>Sigma</b></div></li><li aria-hidden="true"><div class="brand-logo" title="DSTV/GOTV"><b>DSTV/GOTV</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Elbee"><b>Elbee</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Kepas"><b>Kepas</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Nezux"><b>Nezux</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Night Angel"><b>Night Angel</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Bajaj"><b>Bajaj</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Interplast"><b>Interplast</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Dell"><b>Dell</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Philips"><b>Philips</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Preston"><b>Preston</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Xiong Jian"><b>Xiong Jian</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Sunwatt"><b>Sunwatt</b></div></li><li aria-hidden="true"><div class="brand-logo" title="Tiger Head"><b>Tiger Head</b></div></li></ul></div></section>
 
 <section class="section wrap guide-home">
 	<div class="title-row">
 		<h2 class="title">Not sure what to buy?</h2>
-		<a href="#guides">All buying guides</a>
+		<a href="#guides">View all</a>
 	</div>
 	<ul class="guide-cards"><li><a href="#guides-led-bulbs"><svg class="icon icon-lighting" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="rays"><path d="M24 2v5M8 8l4 4M40 8l-4 4M3 22h5M40 22h5"></path></g><path class="glass" d="M17 31c-3-2-5-5-5-9a12 12 0 1 1 24 0c0 4-2 7-5 9v4H17z"></path><path d="M18 40h12M21 45h6"></path></svg><h3>How to choose an LED bulb</h3><span>Brightness, fitting and light colour.</span></a></li><li><a href="#guides-ceiling-fans"><svg class="icon icon-fans-cooling" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="19" r="16"></circle><g class="blades"><path d="M24 19c-2-7 1-11 5-11 3 3 1 9-5 11zM24 19c7 0 10 4 9 8-4 2-9-1-9-8zM24 19c-4 6-9 7-12 4 0-5 6-8 12-4z"></path></g><path d="M24 35v9M15 45h18"></path></svg><h3>What size ceiling fan do I need?</h3><span>Match the fan to the room.</span></a></li><li><a href="#guides-cables"><svg class="icon icon-cables-wiring" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="flow" d="M6 40c14 0 6-22 18-22s4 22 18 22"></path><path d="M6 40V30M2 30h8M4 30v-6M8 30v-6M42 40V30M38 30h8M40 30v-6M44 30v-6"></path></svg><h3>Which cable size is used where?</h3><span>Common sizes, and when to call an electrician.</span></a></li><li><a href="#guides-tv-size"><svg class="icon icon-tv-audio" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="9" width="40" height="27" rx="4"></rect><path d="M16 43h16M24 36v7"></path><path class="wave" d="M15 27v-9M21 29V16M27 26v-7M33 28V17"></path></svg><h3>What size TV should I buy?</h3><span>Screen size by how far away you sit.</span></a></li><li><a href="#guides-power-backup"><svg class="icon icon-power-backup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="11" width="32" height="33" rx="5"></rect><path d="M15 11V5h7v6M27 11V5h7v6"></path><path class="bolt" d="M27 18l-9 11h6l-3 10 9-12h-6z"></path></svg><h3>How to size a power backup</h3><span>Add up what must stay on.</span></a></li></ul></section>
 
@@ -2317,7 +2348,7 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 			<h1>Buying guides</h1>
 		</div></div>
 			<div class="wrap page-body prose">
-		<ul class="guide-cards"><li><a href="#guides-led-bulbs"><svg class="icon icon-lighting" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="rays"><path d="M24 2v5M8 8l4 4M40 8l-4 4M3 22h5M40 22h5"></path></g><path class="glass" d="M17 31c-3-2-5-5-5-9a12 12 0 1 1 24 0c0 4-2 7-5 9v4H17z"></path><path d="M18 40h12M21 45h6"></path></svg><h2>How to choose an LED bulb</h2><span>Brightness, fitting and light colour.</span></a></li><li><a href="#guides-ceiling-fans"><svg class="icon icon-fans-cooling" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="19" r="16"></circle><g class="blades"><path d="M24 19c-2-7 1-11 5-11 3 3 1 9-5 11zM24 19c7 0 10 4 9 8-4 2-9-1-9-8zM24 19c-4 6-9 7-12 4 0-5 6-8 12-4z"></path></g><path d="M24 35v9M15 45h18"></path></svg><h2>What size ceiling fan do I need?</h2><span>Match the fan to the room.</span></a></li><li><a href="#guides-cables"><svg class="icon icon-cables-wiring" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="flow" d="M6 40c14 0 6-22 18-22s4 22 18 22"></path><path d="M6 40V30M2 30h8M4 30v-6M8 30v-6M42 40V30M38 30h8M40 30v-6M44 30v-6"></path></svg><h2>Which cable size is used where?</h2><span>Common sizes, and when to call an electrician.</span></a></li><li><a href="#guides-tv-size"><svg class="icon icon-tv-audio" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="9" width="40" height="27" rx="4"></rect><path d="M16 43h16M24 36v7"></path><path class="wave" d="M15 27v-9M21 29V16M27 26v-7M33 28V17"></path></svg><h2>What size TV should I buy?</h2><span>Screen size by how far away you sit.</span></a></li><li><a href="#guides-power-backup"><svg class="icon icon-power-backup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="11" width="32" height="33" rx="5"></rect><path d="M15 11V5h7v6M27 11V5h7v6"></path><path class="bolt" d="M27 18l-9 11h6l-3 10 9-12h-6z"></path></svg><h2>How to size a power backup</h2><span>Add up what must stay on.</span></a></li></ul>
+		<ul class="guide-cards"><li><a href="#guides-led-bulbs"><svg class="icon icon-lighting" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="rays"><path d="M24 2v5M8 8l4 4M40 8l-4 4M3 22h5M40 22h5"></path></g><path class="glass" d="M17 31c-3-2-5-5-5-9a12 12 0 1 1 24 0c0 4-2 7-5 9v4H17z"></path><path d="M18 40h12M21 45h6"></path></svg><h2>How to choose an LED bulb</h2><span>Brightness, fitting and light colour.</span></a></li><li><a href="#guides-ceiling-fans"><svg class="icon icon-fans-cooling" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="19" r="16"></circle><g class="blades"><path d="M24 19c-2-7 1-11 5-11 3 3 1 9-5 11zM24 19c7 0 10 4 9 8-4 2-9-1-9-8zM24 19c-4 6-9 7-12 4 0-5 6-8 12-4z"></path></g><path d="M24 35v9M15 45h18"></path></svg><h2>What size ceiling fan do I need?</h2><span>Match the fan to the room.</span></a></li><li><a href="#guides-cables"><svg class="icon icon-cables-wiring" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="flow" d="M6 40c14 0 6-22 18-22s4 22 18 22"></path><path d="M6 40V30M2 30h8M4 30v-6M8 30v-6M42 40V30M38 30h8M40 30v-6M44 30v-6"></path></svg><h2>Which cable size is used where?</h2><span>Common sizes, and when to call an electrician.</span></a></li><li><a href="#guides-tv-size"><svg class="icon icon-tv-audio" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="9" width="40" height="27" rx="4"></rect><path d="M16 43h16M24 36v7"></path><path class="wave" d="M15 27v-9M21 29V16M27 26v-7M33 28V17"></path></svg><h2>What size TV should I buy?</h2><span>Screen size by how far away you sit.</span></a></li><li><a href="#guides-power-backup"><svg class="icon icon-power-backup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="11" width="32" height="33" rx="5"></rect><path d="M15 11V5h7v6M27 11V5h7v6"></path><path class="bolt" d="M27 18l-9 11h6l-3 10 9-12h-6z"></path></svg><h2>How to size a power backup</h2><span>Add up what must stay on.</span></a></li><li><a href="#guides-ac-size"><svg class="icon icon-fans-cooling" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="19" r="16"></circle><g class="blades"><path d="M24 19c-2-7 1-11 5-11 3 3 1 9-5 11zM24 19c7 0 10 4 9 8-4 2-9-1-9-8zM24 19c-4 6-9 7-12 4 0-5 6-8 12-4z"></path></g><path d="M24 35v9M15 45h18"></path></svg><h2>What size air conditioner do I need?</h2><span>Match the cooling power to your room.</span></a></li><li><a href="#guides-pin-or-screw"><svg class="icon icon-lighting" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="rays"><path d="M24 2v5M8 8l4 4M40 8l-4 4M3 22h5M40 22h5"></path></g><path class="glass" d="M17 31c-3-2-5-5-5-9a12 12 0 1 1 24 0c0 4-2 7-5 9v4H17z"></path><path d="M18 40h12M21 45h6"></path></svg><h2>Pin or screw bulb: which one fits?</h2><span>Tell B22 pin and E27 screw bulbs apart.</span></a></li><li><a href="#guides-extension-boards"><svg class="icon icon-sockets-switches" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="36" height="36" rx="7"></rect><rect class="rocker" x="17" y="12" width="14" height="12" rx="3"></rect><path d="M17 33v3M31 33v3M24 29v3"></path></svg><h2>How to choose a safe extension board</h2><span>Load, plugs and what never to plug in.</span></a></li><li><a href="#guides-running-cost"><svg class="icon icon-power-backup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="11" width="32" height="33" rx="5"></rect><path d="M15 11V5h7v6M27 11V5h7v6"></path><path class="bolt" d="M27 18l-9 11h6l-3 10 9-12h-6z"></path></svg><h2>How much power does it use?</h2><span>Work out what an appliance costs to run.</span></a></li><li><a href="#guides-gas-safety"><svg class="icon icon-gas-cooking" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M27 4L10 27h12l-2 17 18-24H25z"></path></svg><h2>Cooking gas: regulators, hoses and safety</h2><span>Set up and check your cylinder safely.</span></a></li></ul>
 
 	</div>
 	</div><div data-view="guides-led-bulbs" hidden>
@@ -2475,7 +2506,235 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 <p class="wp-block-paragraph"><small>Based on: <a href="https://www.riello-ups.com/questions/32-how-do-i-size-a-ups-correctly" rel="noopener">Riello UPS sizing steps</a>.</small></p>
 
 	</div>
-	<div class="wrap guide-next"><a class="btn" href="#shop-power-backup">Shop Power backup</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/233552195047?text=Hello%20HLB%20Plux%2C%20I%20need%20help%20choosing.%20I%20read%3A%20How%20to%20size%20a%20power%20backup"><svg class="icon icon-chat" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 41l3-9a18 18 0 1 1 7 7z"></path><path d="M17 23h15M17 29h9"></path></svg>Still not sure? Ask us</a></div></div><div data-view="services-ac-installation" hidden>
+	<div class="wrap guide-next"><a class="btn" href="#shop-power-backup">Shop Power backup</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/233552195047?text=Hello%20HLB%20Plux%2C%20I%20need%20help%20choosing.%20I%20read%3A%20How%20to%20size%20a%20power%20backup"><svg class="icon icon-chat" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 41l3-9a18 18 0 1 1 7 7z"></path><path d="M17 23h15M17 29h9"></path></svg>Still not sure? Ask us</a></div></div><div data-view="guides-ac-size" hidden>
+		<div class="page-band"><div class="wrap">
+			<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#guides">Buying guides</a> / <span aria-current="page">What size air conditioner do I need?</span></nav>
+			<h1>What size air conditioner do I need?</h1>
+		</div></div>
+			<div class="wrap page-body prose">
+		
+<p class="wp-block-paragraph">An air conditioner that is too small runs all day and never cools the room. One that is too big switches on and off too often. Measure the floor area of the room, then match it to the cooling power, which is given in BTU per hour.</p>
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Room area</th><th>Cooling power</th></tr></thead><tbody><tr><td>9 to 14 m²</td><td>5,000 BTU/h</td></tr><tr><td>14 to 23 m²</td><td>6,000 BTU/h</td></tr><tr><td>23 to 28 m²</td><td>7,000 BTU/h</td></tr><tr><td>28 to 33 m²</td><td>8,000 BTU/h</td></tr><tr><td>33 to 37 m²</td><td>9,000 BTU/h</td></tr><tr><td>37 to 42 m²</td><td>10,000 BTU/h</td></tr><tr><td>42 to 51 m²</td><td>12,000 BTU/h</td></tr><tr><td>51 to 65 m²</td><td>14,000 BTU/h</td></tr></tbody></table></figure>
+
+
+<p class="wp-block-paragraph">This table assumes an ordinary ceiling height of about 2.4 m.</p>
+
+
+<h2 class="wp-block-heading">Adjust for your room</h2>
+
+
+<ul class="wp-block-list">
+<li>Very sunny room: add about 10 percent.</li>
+
+<li>Heavily shaded room: take off about 10 percent.</li>
+
+<li>Kitchen: add about 4,000 BTU/h.</li>
+
+<li>More than two people in the room most of the time: add about 600 BTU/h for each extra person.</li>
+</ul>
+
+
+<h2 class="wp-block-heading">BTU and horsepower</h2>
+
+
+<p class="wp-block-paragraph">Shops often sell air conditioners by horsepower (HP). As a rough guide, 9,000 BTU/h is sold as 1 HP, 12,000 as 1.5 HP and 18,000 as 2 HP. Check the BTU figure on the label, because brands differ.</p>
+
+
+<p class="wp-block-paragraph">We fit air conditioners too. See our <a href="/services/">services</a> for the installation price, and ask us to confirm the size for your room.</p>
+
+
+<p class="wp-block-paragraph">On regulated appliances, look for the Ghana Energy Commission label before you buy. Newer labels carry a QR code you can scan to check them.</p>
+
+
+<p class="wp-block-paragraph"><small>Based on: <a href="https://www.energystar.gov/products/room_air_conditioners" rel="noopener">ENERGY STAR room air conditioners</a>.</small></p>
+
+	</div>
+	<div class="wrap guide-next"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/233552195047?text=Hello%20HLB%20Plux%2C%20I%20need%20help%20choosing.%20I%20read%3A%20What%20size%20air%20conditioner%20do%20I%20need%3F"><svg class="icon icon-chat" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 41l3-9a18 18 0 1 1 7 7z"></path><path d="M17 23h15M17 29h9"></path></svg>Still not sure? Ask us</a></div></div><div data-view="guides-pin-or-screw" hidden>
+		<div class="page-band"><div class="wrap">
+			<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#guides">Buying guides</a> / <span aria-current="page">Pin or screw bulb: which one fits?</span></nav>
+			<h1>Pin or screw bulb: which one fits?</h1>
+		</div></div>
+			<div class="wrap page-body prose">
+		
+<p class="wp-block-paragraph">Bulbs and holders must match. Look at the base of the old bulb, or at the holder in the ceiling or lamp.</p>
+
+
+<h2 class="wp-block-heading">The two common bases</h2>
+
+
+<ul class="wp-block-list">
+<li><strong>Pin (bayonet, B22):</strong> two small pins on the sides of the base. You push it in and twist it.</li>
+
+<li><strong>Screw (E27):</strong> a thread on the base. You screw it in.</li>
+
+<li><strong>Small screw (E14):</strong> a thinner thread, used in small lamps and some fittings.</li>
+</ul>
+
+
+<h2 class="wp-block-heading">How to be sure</h2>
+
+
+<ul class="wp-block-list">
+<li>A pin bulb will not screw into a screw holder, and the reverse.</li>
+
+<li>Never force a bulb. If it does not go in easily, it is the wrong base.</li>
+
+<li>Take the old bulb with you, or send us a photo, and we will find the right one.</li>
+</ul>
+
+
+<p class="wp-block-paragraph">Once you know the base, pick the brightness and colour with our <a href="/guides/led-bulbs/">LED bulb guide</a>. Our bulbs come in pin and screw types, in many wattages, on one page for each type.</p>
+
+
+<p class="wp-block-paragraph">On regulated appliances, look for the Ghana Energy Commission label before you buy. Newer labels carry a QR code you can scan to check them.</p>
+
+	</div>
+	<div class="wrap guide-next"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/233552195047?text=Hello%20HLB%20Plux%2C%20I%20need%20help%20choosing.%20I%20read%3A%20Pin%20or%20screw%20bulb%3A%20which%20one%20fits%3F"><svg class="icon icon-chat" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 41l3-9a18 18 0 1 1 7 7z"></path><path d="M17 23h15M17 29h9"></path></svg>Still not sure? Ask us</a></div></div><div data-view="guides-extension-boards" hidden>
+		<div class="page-band"><div class="wrap">
+			<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#guides">Buying guides</a> / <span aria-current="page">How to choose a safe extension board</span></nav>
+			<h1>How to choose a safe extension board</h1>
+		</div></div>
+			<div class="wrap page-body prose">
+		
+<p class="wp-block-paragraph">An extension board is for light loads. Check four things before you buy.</p>
+
+
+<h2 class="wp-block-heading">Check these</h2>
+
+
+<ul class="wp-block-list">
+<li><strong>The rating.</strong> Look for the amps (A) printed on the board, often 13 A. At 230 V, 13 A is roughly 3,000 W for the whole board, not for each socket.</li>
+
+<li><strong>The cable.</strong> A thicker, well-made cable is safer than a thin one. Do not choose the cheapest.</li>
+
+<li><strong>The plug and sockets.</strong> They should fit tightly. Loose pins make heat.</li>
+
+<li><strong>Switch and protection.</strong> A switch helps you turn off the whole board. A board with a fuse or surge protection is safer for TVs and computers.</li>
+</ul>
+
+
+<h2 class="wp-block-heading">Never do this</h2>
+
+
+<ul class="wp-block-list">
+<li>Do not plug one extension board into another.</li>
+
+<li>Do not plug heavy appliances such as air conditioners, heaters, irons or kettles into an extension board unless it is rated for them. Use a wall socket.</li>
+
+<li>Do not run a cable under a rug or squeeze it in a door.</li>
+
+<li>Unwind a cable reel fully before use.</li>
+
+<li>Replace a board that smells hot, looks burnt or has a cracked case.</li>
+</ul>
+
+
+<p class="wp-block-paragraph">Need more sockets in the wall? An electrician can add them safely. See our <a href="/services/">services</a>.</p>
+
+
+<p class="wp-block-paragraph">On regulated appliances, look for the Ghana Energy Commission label before you buy. Newer labels carry a QR code you can scan to check them.</p>
+
+	</div>
+	<div class="wrap guide-next"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/233552195047?text=Hello%20HLB%20Plux%2C%20I%20need%20help%20choosing.%20I%20read%3A%20How%20to%20choose%20a%20safe%20extension%20board"><svg class="icon icon-chat" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 41l3-9a18 18 0 1 1 7 7z"></path><path d="M17 23h15M17 29h9"></path></svg>Still not sure? Ask us</a></div></div><div data-view="guides-running-cost" hidden>
+		<div class="page-band"><div class="wrap">
+			<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#guides">Buying guides</a> / <span aria-current="page">How much power does it use?</span></nav>
+			<h1>How much power does it use?</h1>
+		</div></div>
+			<div class="wrap page-body prose">
+		
+<p class="wp-block-paragraph">You can estimate what an appliance costs to run with simple arithmetic.</p>
+
+
+<h2 class="wp-block-heading">The method</h2>
+
+
+<ul class="wp-block-list">
+<li>Find the power in watts (W) on the label.</li>
+
+<li>Multiply by the hours you use it each day.</li>
+
+<li>Divide by 1,000. The answer is units (kWh) used per day.</li>
+
+<li>Multiply by your price per unit from your electricity bill or prepaid meter.</li>
+</ul>
+
+
+<h2 class="wp-block-heading">An example</h2>
+
+
+<p class="wp-block-paragraph">A 60 W fan used 10 hours a day uses 60 × 10 = 600 Wh, which is 0.6 units a day, or about 18 units a month. Multiply that by your price per unit to see the cost.</p>
+
+
+<p class="wp-block-paragraph">Tariffs change, so use the price on your own bill rather than a figure from a website.</p>
+
+
+<h2 class="wp-block-heading">Ways to use less</h2>
+
+
+<ul class="wp-block-list">
+<li>LED bulbs give the same light as older bulbs for much less power. See our <a href="/guides/led-bulbs/">LED bulb guide</a>.</li>
+
+<li>Switch off appliances you are not using.</li>
+
+<li>Appliances that heat, such as irons, kettles and heaters, use a lot of power while they are on.</li>
+</ul>
+
+
+<p class="wp-block-paragraph">On regulated appliances, look for the Ghana Energy Commission label before you buy. Newer labels carry a QR code you can scan to check them.</p>
+
+	</div>
+	<div class="wrap guide-next"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/233552195047?text=Hello%20HLB%20Plux%2C%20I%20need%20help%20choosing.%20I%20read%3A%20How%20much%20power%20does%20it%20use%3F"><svg class="icon icon-chat" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 41l3-9a18 18 0 1 1 7 7z"></path><path d="M17 23h15M17 29h9"></path></svg>Still not sure? Ask us</a></div></div><div data-view="guides-gas-safety" hidden>
+		<div class="page-band"><div class="wrap">
+			<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#guides">Buying guides</a> / <span aria-current="page">Cooking gas: regulators, hoses and safety</span></nav>
+			<h1>Cooking gas: regulators, hoses and safety</h1>
+		</div></div>
+			<div class="wrap page-body prose">
+		
+<p class="wp-block-paragraph">Cooking gas is safe when the equipment is in good condition and set up properly. Take a few minutes to check it.</p>
+
+
+<h2 class="wp-block-heading">Set up</h2>
+
+
+<ul class="wp-block-list">
+<li>Keep the cylinder upright, outside the cooking area or in a well-ventilated place, away from heat and flames.</li>
+
+<li>Use a regulator and hose that fit your cylinder. Do not mix parts that do not match.</li>
+
+<li>Fit the hose firmly with a clip. Replace a hose that is cracked, hard or older than the maker advises.</li>
+</ul>
+
+
+<h2 class="wp-block-heading">Check for leaks</h2>
+
+
+<ul class="wp-block-list">
+<li>Brush soapy water on the joints with the burner off. Bubbles mean a leak.</li>
+
+<li>Never use a flame to look for a leak.</li>
+
+<li>If you smell gas, switch off the cylinder valve, open windows and doors, do not touch electrical switches and keep flames away.</li>
+</ul>
+
+
+<h2 class="wp-block-heading">Good habits</h2>
+
+
+<ul class="wp-block-list">
+<li>Turn off the cylinder valve when you finish cooking, and always at night.</li>
+
+<li>Do not leave cooking unattended.</li>
+
+<li>Have a damaged regulator, hose or burner replaced, not repaired at home.</li>
+</ul>
+
+
+<p class="wp-block-paragraph">We stock regulators, hoses and burners. Ask us if you are not sure which fits your cylinder.</p>
+
+	</div>
+	<div class="wrap guide-next"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/233552195047?text=Hello%20HLB%20Plux%2C%20I%20need%20help%20choosing.%20I%20read%3A%20Cooking%20gas%3A%20regulators%2C%20hoses%20and%20safety"><svg class="icon icon-chat" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 41l3-9a18 18 0 1 1 7 7z"></path><path d="M17 23h15M17 29h9"></path></svg>Still not sure? Ask us</a></div></div><div data-view="services-ac-installation" hidden>
 		<div class="page-band"><div class="wrap">
 			<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#services">Services</a> / <span aria-current="page">AC installation</span></nav>
 			<h1>AC installation</h1>
@@ -2673,8 +2932,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 			<div class="woocommerce-variation single_variation" role="alert" aria-relevant="additions"></div><div class="woocommerce-variation-add-to-cart variations_button">
 	
 	<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee013ad6">XBZ Bulb Pin quantity</label>
-	<input type="number" id="quantity_6b2acee013ad6" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf58829dd">XBZ Bulb Pin quantity</label>
+	<input type="number" id="quantity_6b2adf58829dd" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 	<button type="submit" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -2750,8 +3009,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 			<div class="woocommerce-variation single_variation" role="alert" aria-relevant="additions"></div><div class="woocommerce-variation-add-to-cart variations_button">
 	
 	<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee05a5ae">Focus Bulb Pin quantity</label>
-	<input type="number" id="quantity_6b2acee05a5ae" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf58c5a5d">Focus Bulb Pin quantity</label>
+	<input type="number" id="quantity_6b2adf58c5a5d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 	<button type="submit" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -2827,8 +3086,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 			<div class="woocommerce-variation single_variation" role="alert" aria-relevant="additions"></div><div class="woocommerce-variation-add-to-cart variations_button">
 	
 	<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee09bed0">Focus Bulb Screw quantity</label>
-	<input type="number" id="quantity_6b2acee09bed0" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf591c731">Focus Bulb Screw quantity</label>
+	<input type="number" id="quantity_6b2adf591c731" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 	<button type="submit" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -2904,8 +3163,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 			<div class="woocommerce-variation single_variation" role="alert" aria-relevant="additions"></div><div class="woocommerce-variation-add-to-cart variations_button">
 	
 	<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee0e684d">XBZ Rechargeable Bulb quantity</label>
-	<input type="number" id="quantity_6b2acee0e684d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5959335">XBZ Rechargeable Bulb quantity</label>
+	<input type="number" id="quantity_6b2adf5959335" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 	<button type="submit" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -2962,8 +3221,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee129437">03.5x50MM MTS Screws 100pcs quantity</label>
-	<input type="number" id="quantity_6b2acee129437" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf59992cd">03.5x50MM MTS Screws 100pcs quantity</label>
+	<input type="number" id="quantity_6b2adf59992cd" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="765" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3014,8 +3273,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee15a5e4">1.8L Avelon Kettle quantity</label>
-	<input type="number" id="quantity_6b2acee15a5e4" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf59e8f26">1.8L Avelon Kettle quantity</label>
+	<input type="number" id="quantity_6b2adf59e8f26" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="768" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3066,8 +3325,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee19077b">100w Floodlight (White) quantity</label>
-	<input type="number" id="quantity_6b2acee19077b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5a4a3b1">100w Floodlight (White) quantity</label>
+	<input type="number" id="quantity_6b2adf5a4a3b1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="771" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3118,8 +3377,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee1c4920">100W Rechargeable Solar Flood Light quantity</label>
-	<input type="number" id="quantity_6b2acee1c4920" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5a8e9bf">100W Rechargeable Solar Flood Light quantity</label>
+	<input type="number" id="quantity_6b2adf5a8e9bf" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="773" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3170,8 +3429,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee204f37">10Amps 2 Pin Plug Top quantity</label>
-	<input type="number" id="quantity_6b2acee204f37" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5ad4838">10Amps 2 Pin Plug Top quantity</label>
+	<input type="number" id="quantity_6b2adf5ad4838" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="776" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3222,8 +3481,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee244180">10MM Cable Per Yard quantity</label>
-	<input type="number" id="quantity_6b2acee244180" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5b1f7f4">10MM Cable Per Yard quantity</label>
+	<input type="number" id="quantity_6b2adf5b1f7f4" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="777" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3274,8 +3533,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee280b9a">10MM Expandable Pipes (Wall Plug) quantity</label>
-	<input type="number" id="quantity_6b2acee280b9a" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5b59132">10MM Expandable Pipes (Wall Plug) quantity</label>
+	<input type="number" id="quantity_6b2adf5b59132" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="778" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3326,8 +3585,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee2cd9fb">10MM Expandable Pipes (Wall Plugs) 4pcs quantity</label>
-	<input type="number" id="quantity_6b2acee2cd9fb" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5b9703d">10MM Expandable Pipes (Wall Plugs) 4pcs quantity</label>
+	<input type="number" id="quantity_6b2adf5b9703d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="779" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3378,8 +3637,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee3138eb">10MM Expandable Pipes With Screw (Wall Plug) quantity</label>
-	<input type="number" id="quantity_6b2acee3138eb" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5bd42b5">10MM Expandable Pipes With Screw (Wall Plug) quantity</label>
+	<input type="number" id="quantity_6b2adf5bd42b5" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="780" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3430,8 +3689,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee34df8b">10MM Expandable Pipes With Screws (Wall Plug) quantity</label>
-	<input type="number" id="quantity_6b2acee34df8b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5c20127">10MM Expandable Pipes With Screws (Wall Plug) quantity</label>
+	<input type="number" id="quantity_6b2adf5c20127" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="781" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3482,8 +3741,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee37fa37">10MM White Tower Clipper quantity</label>
-	<input type="number" id="quantity_6b2acee37fa37" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5c5bd4d">10MM White Tower Clipper quantity</label>
+	<input type="number" id="quantity_6b2adf5c5bd4d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="782" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3534,8 +3793,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee3b300b">12 Way Havells Main Switch quantity</label>
-	<input type="number" id="quantity_6b2acee3b300b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5c90bee">12 Way Havells Main Switch quantity</label>
+	<input type="number" id="quantity_6b2adf5c90bee" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="785" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3586,8 +3845,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee3efa5f">12+4W Panel Light 2 Colors (Blue+White) quantity</label>
-	<input type="number" id="quantity_6b2acee3efa5f" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5ccdf66">12+4W Panel Light 2 Colors (Blue+White) quantity</label>
+	<input type="number" id="quantity_6b2adf5ccdf66" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="788" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3638,8 +3897,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee438083">12+4W Recess Light + Remote quantity</label>
-	<input type="number" id="quantity_6b2acee438083" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5d0ff6b">12+4W Recess Light + Remote quantity</label>
+	<input type="number" id="quantity_6b2adf5d0ff6b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="790" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3690,8 +3949,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee474b4d">12+4W Recess Light 2 Colors (Blue+White) quantity</label>
-	<input type="number" id="quantity_6b2acee474b4d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5d4f5fb">12+4W Recess Light 2 Colors (Blue+White) quantity</label>
+	<input type="number" id="quantity_6b2adf5d4f5fb" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="792" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3742,8 +4001,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee4b383e">12+4W Round Panel Light + Remote quantity</label>
-	<input type="number" id="quantity_6b2acee4b383e" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5d9077a">12+4W Round Panel Light + Remote quantity</label>
+	<input type="number" id="quantity_6b2adf5d9077a" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="794" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3794,8 +4053,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee4ece33">12MM Expandable Pipes (Wall Plug) quantity</label>
-	<input type="number" id="quantity_6b2acee4ece33" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5dd3f03">12MM Expandable Pipes (Wall Plug) quantity</label>
+	<input type="number" id="quantity_6b2adf5dd3f03" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="795" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3846,8 +4105,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee52d56f">12MM Expandable Pipes With Screws (Wall Plug) quantity</label>
-	<input type="number" id="quantity_6b2acee52d56f" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5e24e35">12MM Expandable Pipes With Screws (Wall Plug) quantity</label>
+	<input type="number" id="quantity_6b2adf5e24e35" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="796" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3898,8 +4157,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee566743">12mm White Tower Clipper quantity</label>
-	<input type="number" id="quantity_6b2acee566743" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5e59c77">12mm White Tower Clipper quantity</label>
+	<input type="number" id="quantity_6b2adf5e59c77" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="797" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -3950,8 +4209,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee5a8502">12W Panel Light Round (White) quantity</label>
-	<input type="number" id="quantity_6b2acee5a8502" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5e923fe">12W Panel Light Round (White) quantity</label>
+	<input type="number" id="quantity_6b2adf5e923fe" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="799" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4005,8 +4264,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee5e1fb7">13A plug top quantity</label>
-	<input type="number" id="quantity_6b2acee5e1fb7" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5ecec9d">13A plug top quantity</label>
+	<input type="number" id="quantity_6b2adf5ecec9d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="716" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4060,8 +4319,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee63086a">13A wall socket quantity</label>
-	<input type="number" id="quantity_6b2acee63086a" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5f173e0">13A wall socket quantity</label>
+	<input type="number" id="quantity_6b2adf5f173e0" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="714" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4112,8 +4371,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee66d2e8">13Amps Laptop Adaptor Multi Socket quantity</label>
-	<input type="number" id="quantity_6b2acee66d2e8" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5f606f3">13Amps Laptop Adaptor Multi Socket quantity</label>
+	<input type="number" id="quantity_6b2adf5f606f3" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="802" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4164,8 +4423,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee6ae96c">13Amps Travelling Adaptor Multi Socket quantity</label>
-	<input type="number" id="quantity_6b2acee6ae96c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5f9afd7">13Amps Travelling Adaptor Multi Socket quantity</label>
+	<input type="number" id="quantity_6b2adf5f9afd7" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="804" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4216,8 +4475,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee6e8cb4">14-42 Inch TV Wall Mount quantity</label>
-	<input type="number" id="quantity_6b2acee6e8cb4" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf5fd7961">14-42 Inch TV Wall Mount quantity</label>
+	<input type="number" id="quantity_6b2adf5fd7961" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="807" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4268,8 +4527,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee72e253">14-42 Inch TV Wall Mount Convertible quantity</label>
-	<input type="number" id="quantity_6b2acee72e253" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6018b81">14-42 Inch TV Wall Mount Convertible quantity</label>
+	<input type="number" id="quantity_6b2adf6018b81" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="809" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4320,8 +4579,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee769bca">14MM Expandable Pipes With Screws (Wall Plug) quantity</label>
-	<input type="number" id="quantity_6b2acee769bca" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf60504d5">14MM Expandable Pipes With Screws (Wall Plug) quantity</label>
+	<input type="number" id="quantity_6b2adf60504d5" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="810" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4372,8 +4631,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee7aa980">14mm White Tower Clipper quantity</label>
-	<input type="number" id="quantity_6b2acee7aa980" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf60892c3">14mm White Tower Clipper quantity</label>
+	<input type="number" id="quantity_6b2adf60892c3" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="811" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4424,8 +4683,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee7e40f1">15kg Gas Cylinder quantity</label>
-	<input type="number" id="quantity_6b2acee7e40f1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf60c359c">15kg Gas Cylinder quantity</label>
+	<input type="number" id="quantity_6b2adf60c359c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="812" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4476,8 +4735,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee82b532">16MM Cable Per Yard quantity</label>
-	<input type="number" id="quantity_6b2acee82b532" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf61052c5">16MM Cable Per Yard quantity</label>
+	<input type="number" id="quantity_6b2adf61052c5" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="813" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4528,8 +4787,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee86b61c">18+6W Panel Light + Remote quantity</label>
-	<input type="number" id="quantity_6b2acee86b61c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf614656d">18+6W Panel Light + Remote quantity</label>
+	<input type="number" id="quantity_6b2adf614656d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="815" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4580,8 +4839,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee8a7dfc">18+6W Recess Light (White &amp; Blue) quantity</label>
-	<input type="number" id="quantity_6b2acee8a7dfc" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6186e3a">18+6W Recess Light (White &amp; Blue) quantity</label>
+	<input type="number" id="quantity_6b2adf6186e3a" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="817" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4632,8 +4891,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee8e712d">18+6W Recess Light + Remote quantity</label>
-	<input type="number" id="quantity_6b2acee8e712d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf61bf414">18+6W Recess Light + Remote quantity</label>
+	<input type="number" id="quantity_6b2adf61bf414" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="819" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4684,8 +4943,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee92ca89">18w Panel Light Round (White) quantity</label>
-	<input type="number" id="quantity_6b2acee92ca89" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf620e1da">18w Panel Light Round (White) quantity</label>
+	<input type="number" id="quantity_6b2adf620e1da" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="821" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4736,8 +4995,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee96ddb2">1Inch Concrete Nails 5pcs quantity</label>
-	<input type="number" id="quantity_6b2acee96ddb2" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6250f39">1Inch Concrete Nails 5pcs quantity</label>
+	<input type="number" id="quantity_6b2adf6250f39" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="825" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4788,8 +5047,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acee9ad7ed">1Pole Breaker quantity</label>
-	<input type="number" id="quantity_6b2acee9ad7ed" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf628b37c">1Pole Breaker quantity</label>
+	<input type="number" id="quantity_6b2adf628b37c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="828" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4840,8 +5099,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceea06095">1Pole Breaker Box / Cover quantity</label>
-	<input type="number" id="quantity_6b2aceea06095" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf62c86bc">1Pole Breaker Box / Cover quantity</label>
+	<input type="number" id="quantity_6b2adf62c86bc" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="830" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4895,8 +5154,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceea435eb">2 gang wall switch quantity</label>
-	<input type="number" id="quantity_6b2aceea435eb" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf630cdb9">2 gang wall switch quantity</label>
+	<input type="number" id="quantity_6b2adf630cdb9" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="712" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4947,8 +5206,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceea81fd1">2 Pole Breaker quantity</label>
-	<input type="number" id="quantity_6b2aceea81fd1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6343186">2 Pole Breaker quantity</label>
+	<input type="number" id="quantity_6b2adf6343186" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="832" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -4999,8 +5258,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceeabd65e">2.0L Skalet Kettle quantity</label>
-	<input type="number" id="quantity_6b2aceeabd65e" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf637b3a3">2.0L Skalet Kettle quantity</label>
+	<input type="number" id="quantity_6b2adf637b3a3" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="834" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5051,8 +5310,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceeb02026">2.5MM Cable Coil quantity</label>
-	<input type="number" id="quantity_6b2aceeb02026" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf63b0ec9">2.5MM Cable Coil quantity</label>
+	<input type="number" id="quantity_6b2adf63b0ec9" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="835" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5103,8 +5362,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceeb3d0b3">2.5MM Cable Per Yard quantity</label>
-	<input type="number" id="quantity_6b2aceeb3d0b3" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf63e3a22">2.5MM Cable Per Yard quantity</label>
+	<input type="number" id="quantity_6b2adf63e3a22" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="836" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5155,8 +5414,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceeb72821">2.5MM X3 Cable Per Yard quantity</label>
-	<input type="number" id="quantity_6b2aceeb72821" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6423d66">2.5MM X3 Cable Per Yard quantity</label>
+	<input type="number" id="quantity_6b2adf6423d66" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="837" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5207,8 +5466,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceebb355c">20W Rechargeable Hanging Light (White) quantity</label>
-	<input type="number" id="quantity_6b2aceebb355c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6458d2d">20W Rechargeable Hanging Light (White) quantity</label>
+	<input type="number" id="quantity_6b2adf6458d2d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="840" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5259,8 +5518,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceec0da53">22MM White Tower Clipper 3Pcs quantity</label>
-	<input type="number" id="quantity_6b2aceec0da53" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf64927f2">22MM White Tower Clipper 3Pcs quantity</label>
+	<input type="number" id="quantity_6b2adf64927f2" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="841" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5311,8 +5570,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceec442b0">24W Panel Light Round (Warm / Blue / LightPink) quantity</label>
-	<input type="number" id="quantity_6b2aceec442b0" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf64cf309">24W Panel Light Round (Warm / Blue / LightPink) quantity</label>
+	<input type="number" id="quantity_6b2adf64cf309" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="845" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5363,8 +5622,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceec82edb">24W Panel Light Round (White) quantity</label>
-	<input type="number" id="quantity_6b2aceec82edb" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf65101ca">24W Panel Light Round (White) quantity</label>
+	<input type="number" id="quantity_6b2adf65101ca" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="847" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5415,8 +5674,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceecbcd0e">25mm twin cable quantity</label>
-	<input type="number" id="quantity_6b2aceecbcd0e" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf654c515">25mm twin cable quantity</label>
+	<input type="number" id="quantity_6b2adf654c515" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="848" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5467,8 +5726,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceed028e8">25W Recess Light Warm/White/WarmWhite quantity</label>
-	<input type="number" id="quantity_6b2aceed028e8" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6584143">25W Recess Light Warm/White/WarmWhite quantity</label>
+	<input type="number" id="quantity_6b2adf6584143" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="850" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5519,8 +5778,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceed3c3b7">26-63 Inch TV Wall Mount quantity</label>
-	<input type="number" id="quantity_6b2aceed3c3b7" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf65bf100">26-63 Inch TV Wall Mount quantity</label>
+	<input type="number" id="quantity_6b2adf65bf100" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="852" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5571,8 +5830,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceed78e34">2Pole Breaker Box / Cover quantity</label>
-	<input type="number" id="quantity_6b2aceed78e34" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf660a660">2Pole Breaker Box / Cover quantity</label>
+	<input type="number" id="quantity_6b2adf660a660" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="854" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5623,8 +5882,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceedb648a">3 Way Extension Board White Long quantity</label>
-	<input type="number" id="quantity_6b2aceedb648a" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6641b47">3 Way Extension Board White Long quantity</label>
+	<input type="number" id="quantity_6b2adf6641b47" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="857" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5675,8 +5934,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceee002ed">3+3W Panel Light 2 Colors (Blue+White) quantity</label>
-	<input type="number" id="quantity_6b2aceee002ed" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf667972e">3+3W Panel Light 2 Colors (Blue+White) quantity</label>
+	<input type="number" id="quantity_6b2adf667972e" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="860" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5727,8 +5986,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceee37405">3+3W Recess Light 2 Colors (Blue+White) quantity</label>
-	<input type="number" id="quantity_6b2aceee37405" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf66af4a7">3+3W Recess Light 2 Colors (Blue+White) quantity</label>
+	<input type="number" id="quantity_6b2adf66af4a7" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="862" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5779,8 +6038,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceee74c69">3.5x25MM MTS Screws 100pcs quantity</label>
-	<input type="number" id="quantity_6b2aceee74c69" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf66ed268">3.5x25MM MTS Screws 100pcs quantity</label>
+	<input type="number" id="quantity_6b2adf66ed268" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="858" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5831,8 +6090,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceeeadfd2">30w Floodlight (White) quantity</label>
-	<input type="number" id="quantity_6b2aceeeadfd2" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf67310dc">30w Floodlight (White) quantity</label>
+	<input type="number" id="quantity_6b2adf67310dc" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="864" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5883,8 +6142,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceeee5b6d">3W Night Angel Pin Bulb quantity</label>
-	<input type="number" id="quantity_6b2aceeee5b6d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6768078">3W Night Angel Pin Bulb quantity</label>
+	<input type="number" id="quantity_6b2adf6768078" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="866" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5935,8 +6194,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceef2c5c1">3W Recess Light (White) quantity</label>
-	<input type="number" id="quantity_6b2aceef2c5c1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf67a6d62">3W Recess Light (White) quantity</label>
+	<input type="number" id="quantity_6b2adf67a6d62" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="868" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -5987,8 +6246,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceef5f5ed">3x3 Metal switch Box quantity</label>
-	<input type="number" id="quantity_6b2aceef5f5ed" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6802dda">3x3 Metal switch Box quantity</label>
+	<input type="number" id="quantity_6b2adf6802dda" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="870" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6039,8 +6298,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceef93919">3x3 Patress Box quantity</label>
-	<input type="number" id="quantity_6b2aceef93919" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf68411ca">3x3 Patress Box quantity</label>
+	<input type="number" id="quantity_6b2adf68411ca" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="871" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6091,8 +6350,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceefc2335">3x3 Patress Cover quantity</label>
-	<input type="number" id="quantity_6b2aceefc2335" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6875f56">3x3 Patress Cover quantity</label>
+	<input type="number" id="quantity_6b2adf6875f56" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="872" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6143,8 +6402,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef005fe9">3x6 Metal switch Box quantity</label>
-	<input type="number" id="quantity_6b2acef005fe9" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf68abcd8">3x6 Metal switch Box quantity</label>
+	<input type="number" id="quantity_6b2adf68abcd8" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="874" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6195,8 +6454,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef03e607">3x6 Patress Cover quantity</label>
-	<input type="number" id="quantity_6b2acef03e607" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf68e2c54">3x6 Patress Cover quantity</label>
+	<input type="number" id="quantity_6b2adf68e2c54" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="875" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6247,8 +6506,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef079d57">4 Way Extension Board White Long quantity</label>
-	<input type="number" id="quantity_6b2acef079d57" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6922cdd">4 Way Extension Board White Long quantity</label>
+	<input type="number" id="quantity_6b2adf6922cdd" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="877" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6299,8 +6558,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef0be6ec">4MM Cable Per Yard quantity</label>
-	<input type="number" id="quantity_6b2acef0be6ec" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf695728f">4MM Cable Per Yard quantity</label>
+	<input type="number" id="quantity_6b2adf695728f" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="878" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6351,8 +6610,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef0f13d0">5 Way Extension Board White Long quantity</label>
-	<input type="number" id="quantity_6b2acef0f13d0" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf698b6b3">5 Way Extension Board White Long quantity</label>
+	<input type="number" id="quantity_6b2adf698b6b3" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="880" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6403,8 +6662,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef136b87">50w Floodlight (White) quantity</label>
-	<input type="number" id="quantity_6b2acef136b87" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf69c6157">50w Floodlight (White) quantity</label>
+	<input type="number" id="quantity_6b2adf69c6157" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="882" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6455,8 +6714,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef16da3b">5W Recess Light (Warm / White / WarmWhite) quantity</label>
-	<input type="number" id="quantity_6b2acef16da3b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6a11128">5W Recess Light (Warm / White / WarmWhite) quantity</label>
+	<input type="number" id="quantity_6b2adf6a11128" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="884" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6507,8 +6766,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef1a3ca5">6+3W Panel Light 2 Colors (Blue+White) quantity</label>
-	<input type="number" id="quantity_6b2acef1a3ca5" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6a4e3ff">6+3W Panel Light 2 Colors (Blue+White) quantity</label>
+	<input type="number" id="quantity_6b2adf6a4e3ff" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="886" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6559,8 +6818,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef1eb40c">6+3W Recess Light 2 Colors (Blue+White) quantity</label>
-	<input type="number" id="quantity_6b2acef1eb40c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6a8841b">6+3W Recess Light 2 Colors (Blue+White) quantity</label>
+	<input type="number" id="quantity_6b2adf6a8841b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="888" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6611,8 +6870,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef243cb7">60W Rechargeable Hanging Light (White) quantity</label>
-	<input type="number" id="quantity_6b2acef243cb7" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6ac13fb">60W Rechargeable Hanging Light (White) quantity</label>
+	<input type="number" id="quantity_6b2adf6ac13fb" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="890" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6663,8 +6922,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef27caf9">60W USB Rechargeable Hanging Light (White) quantity</label>
-	<input type="number" id="quantity_6b2acef27caf9" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6b0ab51">60W USB Rechargeable Hanging Light (White) quantity</label>
+	<input type="number" id="quantity_6b2adf6b0ab51" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="892" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6715,8 +6974,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef2b1c09">60W USB Rechargeable Long Light (White) quantity</label>
-	<input type="number" id="quantity_6b2acef2b1c09" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6b3f082">60W USB Rechargeable Long Light (White) quantity</label>
+	<input type="number" id="quantity_6b2adf6b3f082" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="894" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6767,8 +7026,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef2e572c">6kg Direct Gas Cylinder + Top Metal quantity</label>
-	<input type="number" id="quantity_6b2acef2e572c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6b7360a">6kg Direct Gas Cylinder + Top Metal quantity</label>
+	<input type="number" id="quantity_6b2adf6b7360a" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="895" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6819,8 +7078,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef32e4c9">6m Plier quantity</label>
-	<input type="number" id="quantity_6b2acef32e4c9" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6ba7cfc">6m Plier quantity</label>
+	<input type="number" id="quantity_6b2adf6ba7cfc" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="896" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6871,8 +7130,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef369b21">6m Plier Small quantity</label>
-	<input type="number" id="quantity_6b2acef369b21" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6bdf2e7">6m Plier Small quantity</label>
+	<input type="number" id="quantity_6b2adf6bdf2e7" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="897" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6923,8 +7182,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef3a5f87">6MM Cable Per Yard quantity</label>
-	<input type="number" id="quantity_6b2acef3a5f87" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6c29ffd">6MM Cable Per Yard quantity</label>
+	<input type="number" id="quantity_6b2adf6c29ffd" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="898" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -6975,8 +7234,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef3dbd54">6MM Expandable Pipes (Wall Plug) quantity</label>
-	<input type="number" id="quantity_6b2acef3dbd54" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6c5dacf">6MM Expandable Pipes (Wall Plug) quantity</label>
+	<input type="number" id="quantity_6b2adf6c5dacf" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="899" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7027,8 +7286,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef4196a4">6MM Expandable Pipes With Screw (Wall Plug) quantity</label>
-	<input type="number" id="quantity_6b2acef4196a4" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6c93cf2">6MM Expandable Pipes With Screw (Wall Plug) quantity</label>
+	<input type="number" id="quantity_6b2adf6c93cf2" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="900" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7079,8 +7338,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef451673">6mm Tower Clip quantity</label>
-	<input type="number" id="quantity_6b2acef451673" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6ccafaa">6mm Tower Clip quantity</label>
+	<input type="number" id="quantity_6b2adf6ccafaa" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="901" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7131,8 +7390,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef48e2c9">6W Panel Light Round (White) quantity</label>
-	<input type="number" id="quantity_6b2acef48e2c9" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6d078f3">6W Panel Light Round (White) quantity</label>
+	<input type="number" id="quantity_6b2adf6d078f3" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="903" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7183,8 +7442,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef4c232d">7mm White Tower Clipper quantity</label>
-	<input type="number" id="quantity_6b2acef4c232d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6d3cac1">7mm White Tower Clipper quantity</label>
+	<input type="number" id="quantity_6b2adf6d3cac1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="904" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7235,8 +7494,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef500999">7W Recess Light (Warm / Blue / Blue-Warm) quantity</label>
-	<input type="number" id="quantity_6b2acef500999" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6d6efb4">7W Recess Light (Warm / Blue / Blue-Warm) quantity</label>
+	<input type="number" id="quantity_6b2adf6d6efb4" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="906" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7287,8 +7546,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef538fce">8m Plier quantity</label>
-	<input type="number" id="quantity_6b2acef538fce" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6d9fe40">8m Plier quantity</label>
+	<input type="number" id="quantity_6b2adf6d9fe40" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="907" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7339,8 +7598,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef57bd65">8MM Expandable Pipes (Wall Plug) quantity</label>
-	<input type="number" id="quantity_6b2acef57bd65" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6dd278b">8MM Expandable Pipes (Wall Plug) quantity</label>
+	<input type="number" id="quantity_6b2adf6dd278b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="908" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7391,8 +7650,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef5c236c">8MM Expandable Pipes With Screws (Wall Plug) quantity</label>
-	<input type="number" id="quantity_6b2acef5c236c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6e14d03">8MM Expandable Pipes With Screws (Wall Plug) quantity</label>
+	<input type="number" id="quantity_6b2adf6e14d03" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="909" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7443,8 +7702,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef605136">8MM White Tower Clipper quantity</label>
-	<input type="number" id="quantity_6b2acef605136" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6e465c0">8MM White Tower Clipper quantity</label>
+	<input type="number" id="quantity_6b2adf6e465c0" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="910" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7495,8 +7754,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef63be88">A.M.B Markem Adapter quantity</label>
-	<input type="number" id="quantity_6b2acef63be88" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6e7bb56">A.M.B Markem Adapter quantity</label>
+	<input type="number" id="quantity_6b2adf6e7bb56" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="911" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7547,8 +7806,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef66f7cf">ACL 4WAY Extension Board quantity</label>
-	<input type="number" id="quantity_6b2acef66f7cf" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6eb8802">ACL 4WAY Extension Board quantity</label>
+	<input type="number" id="quantity_6b2adf6eb8802" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="913" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7599,8 +7858,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef6acd1e">AEIENDLANG 3W Extension Board quantity</label>
-	<input type="number" id="quantity_6b2acef6acd1e" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6ef2dd1">AEIENDLANG 3W Extension Board quantity</label>
+	<input type="number" id="quantity_6b2adf6ef2dd1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="915" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7651,8 +7910,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef6e9dcf">Air Conditioner AC Outdoor Bracket quantity</label>
-	<input type="number" id="quantity_6b2acef6e9dcf" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6f37779">Air Conditioner AC Outdoor Bracket quantity</label>
+	<input type="number" id="quantity_6b2adf6f37779" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="918" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7703,8 +7962,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef732793">Aluminium Head Straight Burner Cylinder Gas Regulator quantity</label>
-	<input type="number" id="quantity_6b2acef732793" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6f6b6a0">Aluminium Head Straight Burner Cylinder Gas Regulator quantity</label>
+	<input type="number" id="quantity_6b2adf6f6b6a0" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="919" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7755,8 +8014,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef76f374">Antenna To TV Adaptor quantity</label>
-	<input type="number" id="quantity_6b2acef76f374" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6fa6786">Antenna To TV Adaptor quantity</label>
+	<input type="number" id="quantity_6b2adf6fa6786" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="920" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7807,8 +8066,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef7b063d">Avelon Standing Fan quantity</label>
-	<input type="number" id="quantity_6b2acef7b063d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf6fdd4d6">Avelon Standing Fan quantity</label>
+	<input type="number" id="quantity_6b2adf6fdd4d6" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="923" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7859,8 +8118,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef7f3a41">Bajaj Euro Ceiling Fan Long Blade quantity</label>
-	<input type="number" id="quantity_6b2acef7f3a41" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf702322f">Bajaj Euro Ceiling Fan Long Blade quantity</label>
+	<input type="number" id="quantity_6b2adf702322f" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="926" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7911,8 +8170,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef845389">Battery Powered Lamp 118 quantity</label>
-	<input type="number" id="quantity_6b2acef845389" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf705fd6f">Battery Powered Lamp 118 quantity</label>
+	<input type="number" id="quantity_6b2adf705fd6f" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="927" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -7963,8 +8222,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef883043">Battery Powered Lamp HEL-350 quantity</label>
-	<input type="number" id="quantity_6b2acef883043" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7092c52">Battery Powered Lamp HEL-350 quantity</label>
+	<input type="number" id="quantity_6b2adf7092c52" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="928" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8015,8 +8274,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef8c0bed">Battery Powered Lamp S-6800 quantity</label>
-	<input type="number" id="quantity_6b2acef8c0bed" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf70e8ee5">Battery Powered Lamp S-6800 quantity</label>
+	<input type="number" id="quantity_6b2adf70e8ee5" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="929" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8067,8 +8326,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef90dd4b">Big Street Light Bulb quantity</label>
-	<input type="number" id="quantity_6b2acef90dd4b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7130e88">Big Street Light Bulb quantity</label>
+	<input type="number" id="quantity_6b2adf7130e88" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="931" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8119,8 +8378,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef94a1bd">Black &amp; Orange Big Screw Driver quantity</label>
-	<input type="number" id="quantity_6b2acef94a1bd" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf716968c">Black &amp; Orange Big Screw Driver quantity</label>
+	<input type="number" id="quantity_6b2adf716968c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="932" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8171,8 +8430,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef97d64f">Black &amp; Yellow Big Screw Driver quantity</label>
-	<input type="number" id="quantity_6b2acef97d64f" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf71a5372">Black &amp; Yellow Big Screw Driver quantity</label>
+	<input type="number" id="quantity_6b2adf71a5372" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="933" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8223,8 +8482,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef9b3808">Black &amp; Yellow Long Flat Screw Driver quantity</label>
-	<input type="number" id="quantity_6b2acef9b3808" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf71de6c0">Black &amp; Yellow Long Flat Screw Driver quantity</label>
+	<input type="number" id="quantity_6b2adf71de6c0" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="934" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8275,8 +8534,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acef9efb0f">Black &amp; Yellow Short Star Screw Driver quantity</label>
-	<input type="number" id="quantity_6b2acef9efb0f" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7222126">Black &amp; Yellow Short Star Screw Driver quantity</label>
+	<input type="number" id="quantity_6b2adf7222126" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="935" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8327,8 +8586,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefa38ce0">Black Hand Aluminium Head Straight Burner Cylinder Gas Regulator quantity</label>
-	<input type="number" id="quantity_6b2acefa38ce0" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7259e02">Black Hand Aluminium Head Straight Burner Cylinder Gas Regulator quantity</label>
+	<input type="number" id="quantity_6b2adf7259e02" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="936" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8379,8 +8638,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefa723e0">Black Insulation Tape quantity</label>
-	<input type="number" id="quantity_6b2acefa723e0" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf728fdb0">Black Insulation Tape quantity</label>
+	<input type="number" id="quantity_6b2adf728fdb0" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="939" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8431,8 +8690,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefab5090">Black Screw 4x50MM 3pcs quantity</label>
-	<input type="number" id="quantity_6b2acefab5090" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf72cd97b">Black Screw 4x50MM 3pcs quantity</label>
+	<input type="number" id="quantity_6b2adf72cd97b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="940" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8483,8 +8742,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefb00d95">Black Screw Short 3.5x25mm 4pcs quantity</label>
-	<input type="number" id="quantity_6b2acefb00d95" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf730fdee">Black Screw Short 3.5x25mm 4pcs quantity</label>
+	<input type="number" id="quantity_6b2adf730fdee" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="941" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8535,8 +8794,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefb459d5">Black Screw Short 3.5x25mm Pack quantity</label>
-	<input type="number" id="quantity_6b2acefb459d5" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf734b205">Black Screw Short 3.5x25mm Pack quantity</label>
+	<input type="number" id="quantity_6b2adf734b205" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="942" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8590,8 +8849,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefb8fb02">Blender 1.5L quantity</label>
-	<input type="number" id="quantity_6b2acefb8fb02" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf73836c4">Blender 1.5L quantity</label>
+	<input type="number" id="quantity_6b2adf73836c4" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="730" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8642,8 +8901,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefbdb2b1">Bosvos Door Lock With Key quantity</label>
-	<input type="number" id="quantity_6b2acefbdb2b1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf73ba4af">Bosvos Door Lock With Key quantity</label>
+	<input type="number" id="quantity_6b2adf73ba4af" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="943" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8694,8 +8953,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefc31be1">Bristol 13Amps Double Socket Multi quantity</label>
-	<input type="number" id="quantity_6b2acefc31be1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf73f2a40">Bristol 13Amps Double Socket Multi quantity</label>
+	<input type="number" id="quantity_6b2adf73f2a40" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="945" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8746,8 +9005,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefc78fbb">Bristol 13Amps Plug Top quantity</label>
-	<input type="number" id="quantity_6b2acefc78fbb" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7438b78">Bristol 13Amps Plug Top quantity</label>
+	<input type="number" id="quantity_6b2adf7438b78" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="947" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8798,8 +9057,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefcccc48">Bristol 13Amps Single Socket-Multi quantity</label>
-	<input type="number" id="quantity_6b2acefcccc48" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7473b26">Bristol 13Amps Single Socket-Multi quantity</label>
+	<input type="number" id="quantity_6b2adf7473b26" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="949" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8850,8 +9109,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefd2324e">Bristol 13Amps Single Socket-Normal quantity</label>
-	<input type="number" id="quantity_6b2acefd2324e" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf74ad135">Bristol 13Amps Single Socket-Normal quantity</label>
+	<input type="number" id="quantity_6b2adf74ad135" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="951" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8902,8 +9161,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefd69573">Bristol 15Amps Plug Top quantity</label>
-	<input type="number" id="quantity_6b2acefd69573" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf74ef01f">Bristol 15Amps Plug Top quantity</label>
+	<input type="number" id="quantity_6b2adf74ef01f" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="953" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -8954,8 +9213,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefdbdc00">Bristol 15Amps Single Socket quantity</label>
-	<input type="number" id="quantity_6b2acefdbdc00" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7538680">Bristol 15Amps Single Socket quantity</label>
+	<input type="number" id="quantity_6b2adf7538680" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="955" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9006,8 +9265,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefe0fe2c">Bristol 1G 2W Switch quantity</label>
-	<input type="number" id="quantity_6b2acefe0fe2c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf75857ac">Bristol 1G 2W Switch quantity</label>
+	<input type="number" id="quantity_6b2adf75857ac" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="957" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9058,8 +9317,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefe5ea80">Bristol 2G 2W Switch quantity</label>
-	<input type="number" id="quantity_6b2acefe5ea80" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf75c15f5">Bristol 2G 2W Switch quantity</label>
+	<input type="number" id="quantity_6b2adf75c15f5" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="959" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9110,8 +9369,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acefeb0dcb">Bristol 3G 2W Switch quantity</label>
-	<input type="number" id="quantity_6b2acefeb0dcb" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7603d20">Bristol 3G 2W Switch quantity</label>
+	<input type="number" id="quantity_6b2adf7603d20" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="961" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9162,8 +9421,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceff09822">Bristol 3x3 Metal switch Box quantity</label>
-	<input type="number" id="quantity_6b2aceff09822" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7646d37">Bristol 3x3 Metal switch Box quantity</label>
+	<input type="number" id="quantity_6b2adf7646d37" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="963" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9214,8 +9473,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceff4f8cc">Bristol 3x3 Patress Box quantity</label>
-	<input type="number" id="quantity_6b2aceff4f8cc" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7683d21">Bristol 3x3 Patress Box quantity</label>
+	<input type="number" id="quantity_6b2adf7683d21" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="964" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9266,8 +9525,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceff996af">Bristol 3x6 Metal switch Box quantity</label>
-	<input type="number" id="quantity_6b2aceff996af" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf76bbe44">Bristol 3x6 Metal switch Box quantity</label>
+	<input type="number" id="quantity_6b2adf76bbe44" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="966" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9318,8 +9577,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2aceffe5342">Bristol 3x6 Patress Box quantity</label>
-	<input type="number" id="quantity_6b2aceffe5342" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7709e0c">Bristol 3x6 Patress Box quantity</label>
+	<input type="number" id="quantity_6b2adf7709e0c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="967" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9370,8 +9629,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf003cff9">Bristol 3x6 Patress Cover quantity</label>
-	<input type="number" id="quantity_6b2acf003cff9" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf774bca1">Bristol 3x6 Patress Cover quantity</label>
+	<input type="number" id="quantity_6b2adf774bca1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="968" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9422,8 +9681,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf008e987">Bristol AC Switch quantity</label>
-	<input type="number" id="quantity_6b2acf008e987" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf77913a2">Bristol AC Switch quantity</label>
+	<input type="number" id="quantity_6b2adf77913a2" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="970" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9474,8 +9733,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf00da1dd">Bristol Ceiling Rose quantity</label>
-	<input type="number" id="quantity_6b2acf00da1dd" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf77d02e6">Bristol Ceiling Rose quantity</label>
+	<input type="number" id="quantity_6b2adf77d02e6" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="971" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9526,8 +9785,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0130445">Bristol Door Bell Big quantity</label>
-	<input type="number" id="quantity_6b2acf0130445" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf78265f5">Bristol Door Bell Big quantity</label>
+	<input type="number" id="quantity_6b2adf78265f5" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="972" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9578,8 +9837,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0173c77">Bristol Door Bell Normal quantity</label>
-	<input type="number" id="quantity_6b2acf0173c77" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7872b0a">Bristol Door Bell Normal quantity</label>
+	<input type="number" id="quantity_6b2adf7872b0a" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="973" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9630,8 +9889,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf01c9160">Bristol Fan Regulator quantity</label>
-	<input type="number" id="quantity_6b2acf01c9160" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf78b66cd">Bristol Fan Regulator quantity</label>
+	<input type="number" id="quantity_6b2adf78b66cd" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="974" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9682,8 +9941,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf022230d">Bristol Lamp Angle Pin quantity</label>
-	<input type="number" id="quantity_6b2acf022230d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7905a0a">Bristol Lamp Angle Pin quantity</label>
+	<input type="number" id="quantity_6b2adf7905a0a" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="975" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9734,8 +9993,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf027104b">Bristol Lamp Angle Pin &amp; Screw quantity</label>
-	<input type="number" id="quantity_6b2acf027104b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf794a930">Bristol Lamp Angle Pin &amp; Screw quantity</label>
+	<input type="number" id="quantity_6b2adf794a930" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="976" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9786,8 +10045,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf02d3fda">Bristol Lamp Holder Hanging Pin quantity</label>
-	<input type="number" id="quantity_6b2acf02d3fda" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7990135">Bristol Lamp Holder Hanging Pin quantity</label>
+	<input type="number" id="quantity_6b2adf7990135" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="977" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9838,8 +10097,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf033f4bf">Bristol Lamp Holder Hanging Pin &amp; Screw quantity</label>
-	<input type="number" id="quantity_6b2acf033f4bf" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf79d97c2">Bristol Lamp Holder Hanging Pin &amp; Screw quantity</label>
+	<input type="number" id="quantity_6b2adf79d97c2" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="978" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9890,8 +10149,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0398ed6">Bristol Lamp Holder Straight Pin quantity</label>
-	<input type="number" id="quantity_6b2acf0398ed6" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7a2f5ac">Bristol Lamp Holder Straight Pin quantity</label>
+	<input type="number" id="quantity_6b2adf7a2f5ac" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="979" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9942,8 +10201,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf03ed9f6">Bristol Lamp Holder Straight Pin &amp; Screw quantity</label>
-	<input type="number" id="quantity_6b2acf03ed9f6" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7a740cb">Bristol Lamp Holder Straight Pin &amp; Screw quantity</label>
+	<input type="number" id="quantity_6b2adf7a740cb" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="980" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -9994,8 +10253,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf04441ef">Bristol TV Antenna + Satellite Socket quantity</label>
-	<input type="number" id="quantity_6b2acf04441ef" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7ac8066">Bristol TV Antenna + Satellite Socket quantity</label>
+	<input type="number" id="quantity_6b2adf7ac8066" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="981" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10046,8 +10305,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf049e612">Bristol TV Antenna Socket quantity</label>
-	<input type="number" id="quantity_6b2acf049e612" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7b12344">Bristol TV Antenna Socket quantity</label>
+	<input type="number" id="quantity_6b2adf7b12344" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="982" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10098,8 +10357,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf04ed7cb">CDL 1G 2W Switch quantity</label>
-	<input type="number" id="quantity_6b2acf04ed7cb" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7b541bc">CDL 1G 2W Switch quantity</label>
+	<input type="number" id="quantity_6b2adf7b541bc" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="984" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10150,8 +10409,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf054e0cf">CDL 2G 2W Switch quantity</label>
-	<input type="number" id="quantity_6b2acf054e0cf" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7b9cf37">CDL 2G 2W Switch quantity</label>
+	<input type="number" id="quantity_6b2adf7b9cf37" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="986" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10202,8 +10461,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0593845">CDL Lamp Holder All Types quantity</label>
-	<input type="number" id="quantity_6b2acf0593845" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7beb1d4">CDL Lamp Holder All Types quantity</label>
+	<input type="number" id="quantity_6b2adf7beb1d4" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="987" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10257,8 +10516,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf05d49ce">Ceiling fan 56 inch quantity</label>
-	<input type="number" id="quantity_6b2acf05d49ce" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7c44fa3">Ceiling fan 56 inch quantity</label>
+	<input type="number" id="quantity_6b2adf7c44fa3" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="692" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10309,8 +10568,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf061bf55">Ceiling Rose Lamp Holder quantity</label>
-	<input type="number" id="quantity_6b2acf061bf55" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7c8caa1">Ceiling Rose Lamp Holder quantity</label>
+	<input type="number" id="quantity_6b2adf7c8caa1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="988" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10361,8 +10620,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0658a94">Christmas Light Strip 10M RGB quantity</label>
-	<input type="number" id="quantity_6b2acf0658a94" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7cd213e">Christmas Light Strip 10M RGB quantity</label>
+	<input type="number" id="quantity_6b2adf7cd213e" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="989" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10416,8 +10675,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf069d0e4">Circuit breaker 32A quantity</label>
-	<input type="number" id="quantity_6b2acf069d0e4" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7d20d3b">Circuit breaker 32A quantity</label>
+	<input type="number" id="quantity_6b2adf7d20d3b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="706" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10468,8 +10727,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf06daa50">Coaxial Cable /yard ( Antenna Cable) Black quantity</label>
-	<input type="number" id="quantity_6b2acf06daa50" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7d71b41">Coaxial Cable /yard ( Antenna Cable) Black quantity</label>
+	<input type="number" id="quantity_6b2adf7d71b41" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="990" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10520,8 +10779,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf072bb47">Coaxial Cable /yard ( Antenna Cable) White quantity</label>
-	<input type="number" id="quantity_6b2acf072bb47" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7dc09fc">Coaxial Cable /yard ( Antenna Cable) White quantity</label>
+	<input type="number" id="quantity_6b2adf7dc09fc" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="991" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10572,8 +10831,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf076a425">Coil Bulb Pin quantity</label>
-	<input type="number" id="quantity_6b2acf076a425" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7e09e73">Coil Bulb Pin quantity</label>
+	<input type="number" id="quantity_6b2adf7e09e73" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="993" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10624,8 +10883,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf07a6cdd">Colored Screw Driver quantity</label>
-	<input type="number" id="quantity_6b2acf07a6cdd" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7e5085c">Colored Screw Driver quantity</label>
+	<input type="number" id="quantity_6b2adf7e5085c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="994" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10676,8 +10935,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf07e4484">Computer Mouse With Cord quantity</label>
-	<input type="number" id="quantity_6b2acf07e4484" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7e956b2">Computer Mouse With Cord quantity</label>
+	<input type="number" id="quantity_6b2adf7e956b2" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="995" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10728,8 +10987,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf08329ce">Copper Earth Rod With Silver Head quantity</label>
-	<input type="number" id="quantity_6b2acf08329ce" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7ed3dc2">Copper Earth Rod With Silver Head quantity</label>
+	<input type="number" id="quantity_6b2adf7ed3dc2" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="996" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10783,8 +11042,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf087a0c1">LED bulb 12W quantity</label>
-	<input type="number" id="quantity_6b2acf087a0c1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7f22d34">LED bulb 12W quantity</label>
+	<input type="number" id="quantity_6b2adf7f22d34" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="680" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10838,8 +11097,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf08c4724">Standing fan 16 inch quantity</label>
-	<input type="number" id="quantity_6b2acf08c4724" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7f6abba">Standing fan 16 inch quantity</label>
+	<input type="number" id="quantity_6b2adf7f6abba" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="690" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10893,8 +11152,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0914f66">LED television 32 inch quantity</label>
-	<input type="number" id="quantity_6b2acf0914f66" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7faa9ee">LED television 32 inch quantity</label>
+	<input type="number" id="quantity_6b2adf7faa9ee" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="718" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -10948,8 +11207,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf094d2ee">AC installation quantity</label>
-	<input type="number" id="quantity_6b2acf094d2ee" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf7feb414">AC installation quantity</label>
+	<input type="number" id="quantity_6b2adf7feb414" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="669" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -11001,8 +11260,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0983304">Electrical inspection quantity</label>
-	<input type="number" id="quantity_6b2acf0983304" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf803b024">Electrical inspection quantity</label>
+	<input type="number" id="quantity_6b2adf803b024" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="673" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -11054,8 +11313,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf09c0a2b">Repairs and fixing quantity</label>
-	<input type="number" id="quantity_6b2acf09c0a2b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf807951d">Repairs and fixing quantity</label>
+	<input type="number" id="quantity_6b2adf807951d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="675" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -11107,8 +11366,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0a5d72d">Table fan 12 inch quantity</label>
-	<input type="number" id="quantity_6b2acf0a5d72d" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf80b8903">Table fan 12 inch quantity</label>
+	<input type="number" id="quantity_6b2adf80b8903" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="694" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -11162,8 +11421,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0aa9d49">Split air conditioner 1.5 HP quantity</label>
-	<input type="number" id="quantity_6b2acf0aa9d49" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf8107a8b">Split air conditioner 1.5 HP quantity</label>
+	<input type="number" id="quantity_6b2adf8107a8b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="696" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -11217,8 +11476,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0af0771">Electric kettle 1.8L quantity</label>
-	<input type="number" id="quantity_6b2acf0af0771" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf814525c">Electric kettle 1.8L quantity</label>
+	<input type="number" id="quantity_6b2adf814525c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="728" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -11272,8 +11531,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0b3da7a">Washing machine 7 kg quantity</label>
-	<input type="number" id="quantity_6b2acf0b3da7a" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf8185ac7">Washing machine 7 kg quantity</label>
+	<input type="number" id="quantity_6b2adf8185ac7" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="740" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -11327,8 +11586,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0b81b3b">Double door fridge 200L quantity</label>
-	<input type="number" id="quantity_6b2acf0b81b3b" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf81c89ad">Double door fridge 200L quantity</label>
+	<input type="number" id="quantity_6b2adf81c89ad" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="736" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -11382,8 +11641,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0bc2770">Power bank 20,000mAh quantity</label>
-	<input type="number" id="quantity_6b2acf0bc2770" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf821e542">Power bank 20,000mAh quantity</label>
+	<input type="number" id="quantity_6b2adf821e542" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="744" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -11437,8 +11696,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0c09c7c">Solar panel 200W quantity</label>
-	<input type="number" id="quantity_6b2acf0c09c7c" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf82649c1">Solar panel 200W quantity</label>
+	<input type="number" id="quantity_6b2adf82649c1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="750" class="single_add_to_cart_button button alt">Add to cart</button>
@@ -11492,8 +11751,8 @@ h1,h2,h3{font-stretch:100%;letter-spacing:-.01em;line-height:1.15}
 	<form class="cart" action="#" method="post" enctype="multipart/form-data">
 		
 		<div class="quantity">
-		<label class="screen-reader-text" for="quantity_6b2acf0c451b1">Inverter 1.5 kVA quantity</label>
-	<input type="number" id="quantity_6b2acf0c451b1" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+		<label class="screen-reader-text" for="quantity_6b2adf82aa8d4">Inverter 1.5 kVA quantity</label>
+	<input type="number" id="quantity_6b2adf82aa8d4" class="input-text qty text" name="quantity" value="1" aria-label="Product quantity" min="1" step="1" placeholder="" inputmode="numeric" autocomplete="off">
 	</div>
 
 		<button type="submit" name="add-to-cart" value="748" class="single_add_to_cart_button button alt">Add to cart</button>
