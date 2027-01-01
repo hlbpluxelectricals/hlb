@@ -230,3 +230,8 @@ addEventListener('storage', e => { if (e.key === 'hlb-cart') { try { cart = JSON
 init();
 X.init = init; X.close = () => { close(); shutNav(); showCur(); };
 })();
+/* phones have no mouse: light the product up while a finger is on it */
+{let hit;const off=()=>{const h=hit;hit=null;if(h)setTimeout(()=>h.classList.remove('hit'),350)};
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const c=e.target.closest('.card,.trio a,.recent a');if(c){hit=c;c.classList.add('hit')}});
+document.addEventListener('pointerup',off);document.addEventListener('pointercancel',()=>{if(hit)hit.classList.remove('hit');hit=null});
+addEventListener('pageshow',()=>document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit')))}
