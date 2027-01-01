@@ -127,7 +127,7 @@ if (hero) {
 }
 
 /* product sliders: drag, swipe, and a gentle move by themselves */
-$$('.track, .trio').forEach(k => {
+$$('.track, .trio, .kt').forEach(k => {
   let x = null, from = 0, moved = false, rest = calm;
   const end = () => { if (x === null) return; x = null; k.classList.remove('drag'); };
   k.addEventListener('pointerdown', e => { rest = true; if (e.pointerType === 'mouse' && e.button === 0) { x = e.clientX; from = k.scrollLeft; moved = false; } });
@@ -137,10 +137,11 @@ $$('.track, .trio').forEach(k => {
   k.addEventListener('dragstart', e => e.preventDefault());
   k.addEventListener('wheel', () => { rest = true; }, {passive: true});
   k.addEventListener('focusin', () => { rest = true; });
-  const gap = () => k.children[1].offsetLeft - k.children[0].offsetLeft;
+  const gap = () => { const x = k.children[0].offsetLeft; return ([...k.children].find(c => c.offsetLeft > x) || k.children[1]).offsetLeft - x; };
   const turn = d => { rest = true; const g = gap(), n = Math.max(1, Math.floor((k.clientWidth - 20) / g)), end = k.scrollWidth - k.clientWidth, at = k.scrollLeft;
     k.scrollTo({left: d > 0 ? (at > end - 8 ? 0 : Math.min(end, at + n * g)) : (at < 8 ? end : Math.max(0, at - n * g)), behavior: calm ? 'auto' : 'smooth'}); };
-  $('.prev', k.parentNode).onclick = () => turn(-1); $('.next', k.parentNode).onclick = () => turn(1);
+  const box = k.closest('.rail'); if (k.matches('.kt')) rest = true;
+  $('.prev', box).onclick = () => turn(-1); $('.next', box).onclick = () => turn(1);
   const id = setInterval(() => {
     if (!k.isConnected || rest || k.scrollWidth <= k.clientWidth + 8) return clearInterval(id);
     const b = k.getBoundingClientRect(); if (k.matches(':hover') || document.hidden || b.top > innerHeight * .8 || b.bottom < 80) return;
