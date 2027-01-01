@@ -218,8 +218,10 @@ if (zm) zm.onclick = () => { const im = $('img', zm), d = el('dialog', {classNam
 const buy = $('#buy');
 if (buy) {
   const item = JSON.parse(buy.dataset.item), qty = $('input[name=q]', buy), price = $('#price');
+  const pick = new URLSearchParams(location.search).get('v'); if (pick) $$('input[name=v]', buy).forEach(x => { if (x.value.toLowerCase() === pick.toLowerCase()) x.checked = true; });
   const cur = () => { const v = $('input[name=v]:checked', buy); return v ? {n: `${item.n} ${v.value}`, p: +v.dataset.p, i: item.i} : item; };
   buy.addEventListener('change', () => { price.textContent = money(cur().p); label(); });
+  if (pick) price.textContent = money(cur().p);
   const label = () => { $('[data-price]').textContent = money(cur().p); $('.stick b').textContent = cur().n; }; label();
   const st = $('.stick'); new IntersectionObserver(([x]) => { if (!st.isConnected) return; st.hidden = x.isIntersecting; document.body.classList.toggle('sticky', !st.hidden); }, {rootMargin: '-60px 0px 99999px 0px'}).observe($('.buy', buy));
   $('[data-stick]').onclick = () => $('[name=add]', buy).click();
