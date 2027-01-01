@@ -247,3 +247,7 @@ X.init = init; X.close = () => { close(); shutNav(); showCur(); };
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const c=e.target.closest('.card,.trio a,.recent a');if(c){hit=c;c.classList.add('hit')}});
 document.addEventListener('pointerup',off);document.addEventListener('pointercancel',()=>{if(hit)hit.classList.remove('hit');hit=null});
 addEventListener('pageshow',()=>document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit')))}
+
+/* press play: the TikTok player opens in place. In the preview file it opens on TikTok */
+document.addEventListener('click',e=>{const a=e.target.closest('a.vid');if(!a||e.ctrlKey||e.metaKey||document.querySelector('.pvb'))return;e.preventDefault();
+const d=document.createElement('div');d.className='vid';const f=document.createElement('iframe');f.src='https://www.tiktok.com/player/v1/'+a.dataset.v+'?autoplay=1&rel=0&description=0&music_info=0';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title=a.getAttribute('aria-label').replace('Play video: ','');d.append(f);a.replaceWith(d)});
