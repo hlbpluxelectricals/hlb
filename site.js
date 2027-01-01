@@ -1,3 +1,6 @@
+/* always use the secure address, and do not work inside another website's frame */
+if (location.protocol === 'http:' && /(^|\.)hlbplux\.com$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));
+if (!window.HLB && self !== top) { document.documentElement.classList.add('framed'); try { top.location = location.href; } catch {} }
 (() => {
 const R = document.documentElement.dataset.root, S = document.documentElement.dataset.suf || '', WA = 'https://wa.me/233552195047?text=';
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
