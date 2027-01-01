@@ -23,6 +23,14 @@ const save = () => { try { localStorage.setItem('hlb-cart', JSON.stringify(cart)
 const total = () => Object.values(cart).reduce((a, i) => a + i.q * i.p, 0);
 const lines = () => Object.values(cart).map(i => `${i.q} x ${i.n} = ${money(i.q * i.p)}`).join('\n');
 function add(i, q = 1) { const k = i.n; cart[k] = cart[k] || {...i, q: 0}; cart[k].q = Math.min(999, cart[k].q + q); save(); }
+/* checkout: no address needed for pickup, and Kumasi pickup only when every item can be picked up there */
+function place() { const f = $('#checkout').elements, pick = f.how.value === 'k' || f.how.value === 'p'; $('[data-place]').hidden = pick; f.place.required = !pick; }
+function kumasi(list) {
+  const box = $('.how'); if (!box) return;
+  const ok = list.every(([, i]) => box.dataset.kumasi.split(' ').includes(i.i)), b = $('[value=k]', box);
+  b.disabled = !ok; if (!ok) b.checked = false; place();
+  $('[data-k]', box).textContent = ok ? 'Indoor antenna and digital decoder only. Pay when you collect.' : 'Only for the indoor antenna and the digital decoder. Your cart has other items.';
+}
 function draw() {
   const list = Object.entries(cart), n = list.reduce((a, [, i]) => a + i.q, 0);
   $$('.count').forEach(c => { c.textContent = n; c.dataset.n = n; });
@@ -35,6 +43,7 @@ function draw() {
         el('div', {}, el('span', {className: 'price'}, money(i.q * i.p)), el('br'), el('button', {type: 'button', className: 'rm', onclick: () => { delete cart[k]; save(); }}, 'Remove'))));
     }
   }
+  kumasi(list);
   $$('[data-total]').forEach(t => t.textContent = money(total()));
   $$('[data-has]').forEach(t => t.hidden = !n); $$('[data-none]').forEach(t => t.hidden = !!n);
 }
@@ -219,9 +228,10 @@ if (buy) {
 }
 
 /* forms open WhatsApp with the message filled in */
-const co = $('#checkout');
+const co = $('#checkout'), HOW = {a: ['Delivery inside Accra', 'Pay on delivery'], o: ['Delivery outside Accra', 'Pay before delivery'], k: ['Pick up in Kumasi (Oduom)', 'Pay when I collect'], p: ['Pick up in Accra', 'Pay when I collect']};
+if (co) co.addEventListener('change', e => { if (e.target.name === 'how') place(); });
 if (co) co.addEventListener('submit', e => { e.preventDefault(); if (!Object.keys(cart).length) return; const f = co.elements;
-  send(`Order for HLB Plux\n${lines()}\nTotal: ${money(total())}\nName: ${f.who.value}\nPhone: ${f.phone.value}\nLocation: ${f.place.value}${f.note.value ? '\nNote: ' + f.note.value : ''}`); });
+  send(`Order for HLB Plux\n${lines()}\nTotal: ${money(total())}\nName: ${f.who.value}\nPhone: ${f.phone.value}\nHow: ${HOW[f.how.value][0]}\nPayment: ${HOW[f.how.value][1]}${'kp'.includes(f.how.value) ? '' : '\nLocation: ' + f.place.value}${f.note.value ? '\nNote: ' + f.note.value : ''}`); });
 const cf = $('#contact-form');
 if (cf) cf.addEventListener('submit', e => { e.preventDefault(); const f = cf.elements; send(`Hello HLB Plux, my name is ${f.who.value} (${f.reach.value}). ${f.msg.value}`); });
 draw();
